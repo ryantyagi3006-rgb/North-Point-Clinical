@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>North Point Clinical | Clinical Research Support &amp; Operational Services</title>
+  <meta name="description" content="North Point Clinical provides comprehensive clinical research support and operational services that help sponsors and research organizations execute studies with quality, compliance, and efficiency." />
+  <meta name="keywords" content="clinical research support, clinical operations, regulatory affairs, study start-up, patient recruitment, clinical monitoring, feasibility assessments" />
+  <meta name="author" content="North Point Clinical Services" />
+  <meta name="theme-color" content="#0d557a" />
+  <link rel="canonical" href="https://www.northpointclinical.com/" />
+
+  <!-- Favicon (uses your logo) -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="North Point Clinical | Clinical Research Support &amp; Operational Services" />
+  <meta property="og:description" content="Comprehensive clinical research support delivered with precision, compliance, and a patient-first approach." />
+  <meta property="og:site_name" content="North Point Clinical Services" />
+  <meta property="og:url" content="https://www.northpointclinical.com/" />
+  <meta property="og:image" content="https://www.northpointclinical.com/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="North Point Clinical" />
+  <meta name="twitter:description" content="Comprehensive clinical research support delivered with precision, compliance, and a patient-first approach." />
+  <meta name="twitter:image" content="https://www.northpointclinical.com/logo.png" />
+
+  <!-- JSON-LD structured data (no contact email exposed) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "North Point Clinical Services",
+    "description": "Comprehensive clinical research support and operational services for sponsors and research organizations.",
+    "url": "https://www.northpointclinical.com/",
+    "areaServed": "Global",
+    "knowsAbout": ["Clinical Operations", "Regulatory Affairs", "Clinical Monitoring", "Patient Recruitment", "Study Start-Up"]
+  }
+  </script>
+
+  <!-- Fonts: for a production build, self-host these with @font-face + font-display:swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons (allowed icon library) -->
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+
+  <!-- EmailJS SDK (client-side form delivery; recipient address stays hidden in the EmailJS template) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Tailwind (CDN for instant preview; compile + purge for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef6fb', 100: '#d8eaf5', 200: '#b3d4e9', 300: '#82b6d6',
+              400: '#4d93bd', 500: '#1f76a8', 600: '#0d557a', 700: '#0c4763',
+              800: '#0d3a52', 900: '#0e2f42', ink: '#08222f',
+            },
+          },
+          maxWidth: { container: '1280px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { font-feature-settings: "cv11", "ss01"; }
+
+    /* Entrance-only motion (fade/slide on scroll). No interactivity-implying hover on non-links. */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .07s; }
+    .reveal[data-delay="2"] { transition-delay: .14s; }
+    .reveal[data-delay="3"] { transition-delay: .21s; }
+
+    .tap:active { transform: translateY(1px); }
+
+    .ambient { background:
+      radial-gradient(60% 55% at 88% 4%, rgba(13,85,122,.08), transparent 70%),
+      radial-gradient(48% 42% at 4% 96%, rgba(13,85,122,.06), transparent 70%); }
+
+    /* Branded visual panel (on-brand abstract graphics in place of stock photography) */
+    .viz { background: linear-gradient(155deg, #0d557a 0%, #0e2f42 100%); }
+    .viz-soft { background: linear-gradient(155deg, #1f76a8 0%, #0d3a52 100%); }
+    .viz-glow::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(45% 38% at 22% 18%, rgba(255,255,255,.18), transparent 70%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-600 bg-white antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+  <!-- ============ STICKY NAV ============ -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md transition-shadow">
+    <nav class="mx-auto flex h-[68px] max-w-container items-center justify-between gap-6 px-5 lg:px-8" aria-label="Primary">
+      <a href="#top" class="flex items-center gap-2.5" aria-label="North Point Clinical home">
+        <img src="logo.png" alt="North Point Clinical Services" class="h-9 w-auto md:h-10"
+             onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')" />
+        <span class="hidden font-display text-[17px] font-extrabold leading-none tracking-tight text-brand-700">NORTH POINT
+          <span class="block text-[9px] font-semibold tracking-[0.32em] text-slate-400">CLINICAL SERVICES</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-8 lg:flex">
+        <a href="#about" class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">About</a>
+        <a href="#services" class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">Services</a>
+        <a href="#why" class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">Why Us</a>
+        <a href="#mission" class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">Mission</a>
+        <a href="#contact" class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="tap hidden rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 transition-colors hover:bg-brand-700 sm:inline-block">Contact Us</a>
+        <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-lg text-brand-700 hover:bg-brand-50 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <i class="ph ph-list text-2xl"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#about" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50">About</a>
+        <a href="#services" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50">Services</a>
+        <a href="#why" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50">Why Us</a>
+        <a href="#mission" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50">Mission &amp; Vision</a>
+        <a href="#contact" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50">Contact</a>
+        <a href="#contact" class="tap mt-2 rounded-lg bg-brand-600 px-4 py-3 text-center text-sm font-semibold text-white">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ============ 1. HERO (asymmetric split) ============ -->
+    <section class="ambient relative overflow-hidden pt-[68px]">
+      <div class="mx-auto grid max-w-container items-center gap-10 px-5 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div class="lg:col-span-6">
+          <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+            <i class="ph ph-pulse text-sm"></i> Clinical Research Support
+          </p>
+          <h1 class="reveal font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-900 sm:text-5xl lg:text-6xl" data-delay="1">
+            Advancing Clinical Research with Precision and Excellence
+          </h1>
+          <p class="reveal mt-6 max-w-[54ch] text-lg leading-relaxed text-slate-600" data-delay="2">
+            North Point Clinical partners with sponsors and research organizations to deliver compliant, patient-focused study support from planning through closeout.
+          </p>
+          <div class="reveal mt-9 flex flex-wrap items-center gap-3.5" data-delay="3">
+            <a href="#contact" class="tap inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-colors hover:bg-brand-700">
+              Contact Us <i class="ph ph-arrow-right"></i>
+            </a>
+            <a href="#services" class="tap inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50">
+              Explore Services
+            </a>
+          </div>
+        </div>
+
+        <!-- Branded abstract visual: clinical research / monitoring / regulatory motifs -->
+        <div class="reveal lg:col-span-6" data-delay="2">
+          <div class="viz viz-glow relative aspect-[11/12] w-full overflow-hidden rounded-2xl ring-1 ring-brand-700/30 shadow-xl shadow-brand-900/15">
+            <svg viewBox="0 0 440 480" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <!-- concentric "north point" rings -->
+              <g stroke="#ffffff" stroke-opacity="0.16">
+                <circle cx="350" cy="96" r="120"/><circle cx="350" cy="96" r="84"/><circle cx="350" cy="96" r="48"/>
+              </g>
+              <!-- monitoring waveform -->
+              <path d="M-10 250 H120 l18 -46 22 92 24 -120 20 150 22 -64 H460" stroke="#82b6d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.85"/>
+              <!-- node / collaboration network -->
+              <g stroke="#ffffff" stroke-opacity="0.35">
+                <path d="M70 360 L150 330 L210 392 L300 356 L372 410"/>
+              </g>
+              <g fill="#d8eaf5">
+                <circle cx="70" cy="360" r="6"/><circle cx="150" cy="330" r="6"/><circle cx="210" cy="392" r="7"/>
+                <circle cx="300" cy="356" r="6"/><circle cx="372" cy="410" r="6"/>
+              </g>
+              <!-- regulatory document tiles -->
+              <g stroke="#ffffff" stroke-opacity="0.22" fill="#ffffff" fill-opacity="0.05">
+                <rect x="40" y="60" width="92" height="120" rx="8"/>
+                <rect x="58" y="44" width="92" height="120" rx="8"/>
+              </g>
+              <g stroke="#ffffff" stroke-opacity="0.28">
+                <path d="M74 78 H132"/><path d="M74 96 H132"/><path d="M74 114 H116"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. LIFECYCLE RIBBON (process family) ============ -->
+    <section class="border-y border-slate-200 bg-slate-50">
+      <div class="mx-auto max-w-container px-5 py-10 lg:px-8">
+        <div class="grid items-center gap-6 md:grid-cols-[auto_1fr]">
+          <p class="reveal max-w-xs font-display text-lg font-semibold text-brand-900">
+            Full study lifecycle, one accountable partner.
+          </p>
+          <ol class="reveal grid grid-cols-1 gap-px overflow-hidden rounded-xl bg-slate-200 sm:grid-cols-3" data-delay="1">
+            <li class="flex items-center gap-3 bg-slate-50 px-5 py-4">
+              <span class="font-display text-sm font-bold text-brand-400">01</span>
+              <span class="text-sm font-semibold text-slate-700">Study planning &amp; start-up</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-50 px-5 py-4">
+              <span class="font-display text-sm font-bold text-brand-400">02</span>
+              <span class="text-sm font-semibold text-slate-700">Execution &amp; monitoring</span>
+            </li>
+            <li class="flex items-center gap-3 bg-slate-50 px-5 py-4">
+              <span class="font-display text-sm font-bold text-brand-400">03</span>
+              <span class="text-sm font-semibold text-slate-700">Database lock &amp; closeout</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ABOUT (image + text split) ============ -->
+    <section id="about" class="scroll-mt-20">
+      <div class="mx-auto grid max-w-container items-center gap-12 px-5 py-20 md:py-28 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div class="reveal order-2 lg:order-1">
+          <!-- Branded abstract visual: laboratory / data / compliance motifs -->
+          <div class="viz-soft viz-glow relative aspect-[5/4] w-full overflow-hidden rounded-2xl ring-1 ring-brand-700/30 shadow-lg shadow-brand-900/15">
+            <svg viewBox="0 0 560 448" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <!-- hexagonal molecular lattice -->
+              <g stroke="#ffffff" stroke-opacity="0.22">
+                <path d="M120 120 l34 -20 34 20 v40 l-34 20 -34 -20 z"/>
+                <path d="M188 160 l34 -20 34 20 v40 l-34 20 -34 -20 z"/>
+                <path d="M154 220 l34 -20 34 20 v40 l-34 20 -34 -20 z"/>
+              </g>
+              <g fill="#d8eaf5"><circle cx="154" cy="100" r="5"/><circle cx="222" cy="140" r="5"/><circle cx="188" cy="260" r="5"/></g>
+              <!-- data bars -->
+              <g fill="#ffffff" fill-opacity="0.16">
+                <rect x="360" y="250" width="26" height="120" rx="5"/>
+                <rect x="398" y="210" width="26" height="160" rx="5"/>
+                <rect x="436" y="280" width="26" height="90" rx="5"/>
+                <rect x="474" y="180" width="26" height="190" rx="5"/>
+              </g>
+              <!-- compliance check ring -->
+              <g stroke="#82b6d6" stroke-width="3" stroke-linecap="round">
+                <circle cx="430" cy="110" r="42" stroke-opacity="0.55"/>
+                <path d="M410 110 l14 16 28 -34" stroke-opacity="0.95"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2">
+          <h2 class="reveal font-display text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">
+            Clinical research support, engineered for quality and compliance
+          </h2>
+          <p class="reveal mt-6 text-lg leading-relaxed text-slate-600" data-delay="1">
+            North Point Clinical provides comprehensive clinical research support and operational services that help sponsors and research organizations execute studies successfully. From early feasibility through closeout, we keep work on schedule, on budget, and audit-ready.
+          </p>
+          <p class="reveal mt-4 text-lg leading-relaxed text-slate-600" data-delay="2">
+            Our teams pair deep operational experience with a patient-first mindset, so every decision protects data integrity, quality, and the people who make research possible.
+          </p>
+          <div class="reveal mt-8 grid gap-4 sm:grid-cols-3" data-delay="3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <i class="ph ph-shield-check mb-2 block text-2xl text-brand-600"></i>
+              <p class="text-sm font-semibold text-brand-900">GCP &amp; ICH aligned</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <i class="ph ph-heartbeat mb-2 block text-2xl text-brand-600"></i>
+              <p class="text-sm font-semibold text-brand-900">Patient-first</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <i class="ph ph-flow-arrow mb-2 block text-2xl text-brand-600"></i>
+              <p class="text-sm font-semibold text-brand-900">End-to-end delivery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICES (card grid, static) ============ -->
+    <section id="services" class="ambient scroll-mt-20 border-y border-slate-200 bg-slate-50">
+      <div class="mx-auto max-w-container px-5 py-20 md:py-28 lg:px-8">
+        <div class="mb-14 max-w-2xl">
+          <p class="reveal mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">What we do</p>
+          <h2 class="reveal font-display text-3xl font-bold tracking-tight text-brand-900 md:text-4xl" data-delay="1">
+            Comprehensive clinical research services
+          </h2>
+          <p class="reveal mt-4 text-lg text-slate-600" data-delay="2">
+            Engage a single capability or a fully integrated team across the study lifecycle.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-kanban text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Project Management</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Centralized planning, timelines, and risk oversight that keep every study milestone on track and visible to sponsors.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6" data-delay="1">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-chart-line-up text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Feasibility Assessments</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Data-driven country, site, and patient feasibility analysis to validate enrollment assumptions before activation.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6" data-delay="2">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-rocket-launch text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Study Start-Up</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Accelerated site identification, essential document collection, and activation workflows that shorten time to first patient.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-scales text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Regulatory Affairs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Submission strategy, IRB and ethics coordination, and ongoing compliance support across applicable regulatory frameworks.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6" data-delay="1">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-file-text text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Contracts &amp; Budget Management</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Site budget negotiation, clinical trial agreements, and payment tracking that protect spend and keep sites engaged.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6" data-delay="2">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-users-three text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Patient Recruitment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Targeted recruitment and retention strategies that reach the right participants and keep enrollment timelines realistic.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-monitor-play text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Clinical Monitoring</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Risk-based monitoring that safeguards data quality, participant safety, and protocol adherence at every site.</p>
+          </article>
+
+          <article class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-6" data-delay="1">
+            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600"><i class="ph ph-flask text-2xl"></i></span>
+            <h3 class="font-display text-lg font-bold text-brand-900">Clinical Operations</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Integrated operational leadership across vendors, sites, and data flows to keep complex studies running smoothly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. WHY CHOOSE (bordered icon grid, no cards) ============ -->
+    <section id="why" class="scroll-mt-20">
+      <div class="mx-auto max-w-container px-5 py-20 md:py-28 lg:px-8">
+        <div class="mb-14 max-w-2xl">
+          <h2 class="reveal font-display text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">
+            Why research teams choose North Point Clinical
+          </h2>
+          <p class="reveal mt-4 text-lg text-slate-600" data-delay="1">
+            Reliability and rigor at every stage, from the people running your study to the way we communicate progress.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-12 gap-y-10 border-t border-slate-200 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="reveal">
+            <i class="ph ph-medal mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">Experienced professionals</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Seasoned clinical research specialists who have delivered studies across therapeutic areas and phases.</p>
+          </div>
+          <div class="reveal" data-delay="1">
+            <i class="ph ph-shield-check mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">Regulatory compliance expertise</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Deep working knowledge of GCP, ICH, and regional requirements that keeps your study inspection-ready.</p>
+          </div>
+          <div class="reveal" data-delay="2">
+            <i class="ph ph-timer mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">Efficient study execution</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Streamlined processes and proactive risk management that protect timelines without compromising quality.</p>
+          </div>
+          <div class="reveal">
+            <i class="ph ph-heart mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">Patient-centered approach</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Every operational decision is weighed against participant safety, experience, and data integrity.</p>
+          </div>
+          <div class="reveal" data-delay="1">
+            <i class="ph ph-eye mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">High-quality monitoring</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Risk-based oversight that catches issues early and keeps source data accurate and verifiable.</p>
+          </div>
+          <div class="reveal" data-delay="2">
+            <i class="ph ph-chats-circle mb-4 block text-3xl text-brand-600"></i>
+            <h3 class="font-display text-lg font-bold text-brand-900">Reliable communication</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Transparent reporting and dependable project oversight, so sponsors always know where a study stands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. MISSION & VISION (dark accent statement panel, 2-up) ============ -->
+    <section id="mission" class="scroll-mt-20 bg-brand-900 text-white">
+      <div class="mx-auto max-w-container px-5 py-20 md:py-28 lg:px-8">
+        <div class="grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-2">
+          <div class="reveal bg-brand-900 p-9 md:p-12">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-white/10 text-brand-200"><i class="ph ph-compass text-2xl"></i></span>
+            <h2 class="mt-6 font-display text-2xl font-bold text-white">Our Mission</h2>
+            <p class="mt-4 text-lg leading-relaxed text-brand-100">
+              To deliver exceptional clinical research services that accelerate the development of innovative therapies, while upholding the highest standards of quality, integrity, compliance, and patient safety.
+            </p>
+          </div>
+          <div class="reveal bg-brand-900 p-9 md:p-12" data-delay="1">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-white/10 text-brand-200"><i class="ph ph-binoculars text-2xl"></i></span>
+            <h2 class="mt-6 font-display text-2xl font-bold text-white">Our Vision</h2>
+            <p class="mt-4 text-lg leading-relaxed text-brand-100">
+              To become a trusted global partner in clinical research by driving innovation, operational excellence, and meaningful advancements in healthcare.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CTA BAND (centered call) ============ -->
+    <section class="ambient border-b border-slate-200 bg-slate-50">
+      <div class="mx-auto max-w-3xl px-5 py-16 text-center md:py-20 lg:px-8">
+        <h2 class="reveal font-display text-2xl font-bold tracking-tight text-brand-900 md:text-3xl">
+          Planning your next study? Let's map the path together.
+        </h2>
+        <p class="reveal mx-auto mt-4 max-w-xl text-lg text-slate-600" data-delay="1">
+          Tell us about your study and we will show you how North Point can support it from start-up to closeout.
+        </p>
+        <a href="#contact" class="reveal tap mt-8 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-colors hover:bg-brand-700" data-delay="2">
+          Contact Us<i class="ph ph-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 8. CONTACT (form split) ============ -->
+    <section id="contact" class="scroll-mt-20">
+      <div class="mx-auto grid max-w-container gap-12 px-5 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+        <div>
+          <p class="reveal mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Get in touch</p>
+          <h2 class="reveal font-display text-3xl font-bold tracking-tight text-brand-900 md:text-4xl" data-delay="1">
+            Contact Us
+          </h2>
+          <p class="reveal mt-4 text-lg leading-relaxed text-slate-600" data-delay="2">
+            Share a few details about your study and our team will respond within two business days to schedule a conversation.
+          </p>
+          <div class="reveal mt-8 space-y-4" data-delay="3">
+            <div class="flex items-center gap-3 text-slate-700">
+              <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-600"><i class="ph ph-chat-circle-text text-xl"></i></span>
+              <span class="text-sm font-medium">Reach our team through the form</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-700">
+              <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-600"><i class="ph ph-clock text-xl"></i></span>
+              <span class="text-sm font-medium">Response within two business days</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-700">
+              <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-600"><i class="ph ph-globe-hemisphere-west text-xl"></i></span>
+              <span class="text-sm font-medium">Supporting studies globally</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <label for="fullName" class="text-sm font-semibold text-brand-900">Full name</label>
+              <input id="fullName" name="from_name" type="text" required autocomplete="name"
+                class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="Jordan Avery" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="company" class="text-sm font-semibold text-brand-900">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization"
+                class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="Sponsor or research organization" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="email" class="text-sm font-semibold text-brand-900">Email</label>
+              <input id="email" name="from_email" type="email" required autocomplete="email"
+                class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="you@company.com" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="phone" class="text-sm font-semibold text-brand-900">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel"
+                class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="+1 (312) 555 0147" />
+            </div>
+            <div class="flex flex-col gap-2 sm:col-span-2">
+              <label for="service" class="text-sm font-semibold text-brand-900">Service of interest</label>
+              <select id="service" name="service" required
+                class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+                <option value="" disabled selected>Select a service</option>
+                <option>Project Management</option>
+                <option>Feasibility Assessments</option>
+                <option>Study Start-Up</option>
+                <option>Regulatory Affairs</option>
+                <option>Contracts &amp; Budget Management</option>
+                <option>Patient Recruitment</option>
+                <option>Clinical Monitoring</option>
+                <option>Clinical Operations</option>
+                <option>Multiple / Not sure yet</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-2 sm:col-span-2">
+              <label for="message" class="text-sm font-semibold text-brand-900">Message</label>
+              <textarea id="message" name="message" rows="4" required
+                class="resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" placeholder="Briefly describe your study, phase, and timelines."></textarea>
+            </div>
+          </div>
+
+          <p id="formError" class="mt-4 hidden text-sm font-medium text-red-600" role="alert"></p>
+
+          <button id="submitBtn" type="submit" class="tap mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
+            <span id="submitLabel">Send Message</span>
+            <i id="submitIcon" class="ph ph-paper-plane-tilt"></i>
+          </button>
+
+          <div id="formSuccess" class="mt-6 hidden items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4" role="status">
+            <i class="ph ph-check-circle text-2xl text-brand-600"></i>
+            <div>
+              <p class="text-sm font-semibold text-brand-900">Thank you, your message has been sent.</p>
+              <p class="mt-1 text-sm text-slate-600">Our team will review your inquiry and respond within two business days.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-brand-ink text-slate-300">
+    <div class="mx-auto max-w-container px-5 py-14 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <a href="#top" class="flex items-center gap-2.5" aria-label="North Point Clinical home">
+            <img src="logo.png" alt="North Point Clinical Services" class="h-10 w-auto"
+                 onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')" />
+            <span class="hidden font-display text-base font-extrabold tracking-tight text-white">NORTH POINT
+              <span class="block text-[9px] font-semibold tracking-[0.32em] text-slate-400">CLINICAL SERVICES</span>
+            </span>
+          </a>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            Comprehensive clinical research support and operational services for sponsors and research organizations, from study planning through closeout.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Navigate</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a href="#about" class="text-slate-400 transition-colors hover:text-white">About Us</a></li>
+            <li><a href="#services" class="text-slate-400 transition-colors hover:text-white">Services</a></li>
+            <li><a href="#why" class="text-slate-400 transition-colors hover:text-white">Why North Point</a></li>
+            <li><a href="#mission" class="text-slate-400 transition-colors hover:text-white">Mission &amp; Vision</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Get started</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a href="#contact" class="text-slate-400 transition-colors hover:text-white">Contact Us</a></li>
+            <li class="text-slate-400">Response within two business days</li>
+            <li class="text-slate-400">Supporting studies globally</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
+        <p class="text-xs text-slate-500">&copy; <span id="year">2026</span> North Point Clinical Services. All rights reserved.</p>
+        <a href="privacy.html" class="text-xs font-medium text-slate-400 transition-colors hover:text-white">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.innerHTML = open ? '<i class="ph ph-x text-2xl"></i>' : '<i class="ph ph-list text-2xl"></i>';
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.innerHTML = '<i class="ph ph-list text-2xl"></i>';
+    }));
+
+    // Sticky nav shadow (IntersectionObserver sentinel, no scroll listener)
+    const nav = document.getElementById('nav');
+    new IntersectionObserver(([e]) => {
+      nav.classList.toggle('shadow-md', !e.isIntersecting);
+    }, { rootMargin: '-69px 0px 0px 0px' }).observe(document.getElementById('top'));
+
+    // Entrance reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ----- Contact form: EmailJS delivery -----
+       The recipient address is configured INSIDE the EmailJS template,
+       so it never appears in this page or its source.
+       Fill these three values from your EmailJS dashboard:
+         1. Public key   (Account > General)
+         2. Service ID    (Email Services)
+         3. Template ID   (Email Templates)
+       Template variables expected: from_name, company, from_email, phone, service, message
+    */
+    const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+    const emailjsConfigured =
+      typeof emailjs !== 'undefined' &&
+      !EMAILJS_PUBLIC_KEY.startsWith('YOUR_') &&
+      !EMAILJS_SERVICE_ID.startsWith('YOUR_') &&
+      !EMAILJS_TEMPLATE_ID.startsWith('YOUR_');
+
+    if (emailjsConfigured) { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); }
+
+    const form = document.getElementById('contactForm');
+    const errorEl = document.getElementById('formError');
+    const successEl = document.getElementById('formSuccess');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitLabel = document.getElementById('submitLabel');
+    const submitIcon = document.getElementById('submitIcon');
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      submitLabel.textContent = loading ? 'Sending...' : 'Send Message';
+      submitIcon.className = loading ? 'ph ph-circle-notch animate-spin' : 'ph ph-paper-plane-tilt';
+    }
+    function showError(msg) { errorEl.textContent = msg; errorEl.classList.remove('hidden'); }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.add('hidden');
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const missing = ['from_name', 'from_email', 'service', 'message'].filter(k => !String(data[k] || '').trim());
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.from_email || ''));
+
+      if (missing.length || !emailOk) {
+        showError(!emailOk && !missing.includes('from_email')
+          ? 'Please enter a valid email address.'
+          : 'Please complete the required fields: name, email, service, and message.');
+        return;
+      }
+
+      if (!emailjsConfigured) {
+        showError('The contact form is being finalized and is not accepting messages yet. Please try again shortly.');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, data);
+        form.reset();
+        successEl.classList.remove('hidden');
+        successEl.classList.add('flex');
+      } catch (err) {
+        showError('Something went wrong while sending your message. Please try again in a moment.');
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
